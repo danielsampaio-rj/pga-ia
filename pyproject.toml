@@ -1,17 +1,19 @@
 [project]
 name = "pga-ia"
 version = "0.1.0"
-description = "Add your description here"
+description = "O NARUTO PODE SER UM POUCO DURO AS VEZES, TALVEZ VOCÊ NAO SAIBA MAS O NARUTO TAMBEM CRESCEU SEM PAI, MESMO NA VERDADE ELE NUNCA CONHECEU NENHUM DE SEUS PAIS, E NAO TEVE NENHUM AMIGO EM NOSSA ALDEIA, MESMO ASSIM EU NUNCA VI ELE CHORAR, FICAR ZANGADO, OU SE DAR COMO VENCIDO..."
 readme = "README.md"
 authors = [
     { name = "danielm-sampaio", email = "sampaio120508@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi[stanrd]>=0.165.2",
     "imap-tools>=1.16.0",
     "pydantic>=2.14.4",
     "pydantic-ai>=2.77.0",
     "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
 ]
 
 [project.scripts]

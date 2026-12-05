@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e76359" />
+    <title>Admissão Workflow</title>
+    <link rel="stylesheet" href="/webs/styles.css" />
+    <script src="/webs/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">Admissão Workflow</div>
+        <button class="sidebar-toggle sidebar-toggle-left" id="left-sidebar-toggle" type="button" aria-controls="left-sidebar" aria-expanded="true" aria-label="Fechar navegação">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <button class="sidebar-toggle sidebar-toggle-right" id="right-sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Fechar painel lateral">
+          <span aria-hidden="true">&gt;&gt;&gt;</span>
+        </button>
+      </header>
+
+      <div class="workspace" id="workspace" data-right-sidebar="open" data-left-sidebar="open" data-module="home">
+        <aside class="sidebar sidebar-left" id="left-sidebar" aria-label="Navegação principal">
+          <div class="sidebar-content">
+            <div class="sidebar-heading"><h1>Módulos</h1></div>
+            <div class="sidebar-divider" aria-hidden="true"></div>
+            <button class="module-button" id="overview-button" type="button" aria-pressed="true">Visão geral</button>
+            <button class="module-button" id="email-queue-button" type="button" aria-pressed="false">Fila emails</button>
+          </div>
+        </aside>
+
+        <main class="main-content" aria-label="Área principal do painel"></main>
+
+        <section class="module-card" id="email-queue-card" aria-label="Fila emails" hidden>
+          <header class="queue-header">
+            <div><h2>Fila emails</h2><p id="queue-summary" aria-live="polite">Carregando e-mails…</p></div>
+            <button class="queue-refresh" id="queue-refresh" type="button">Atualizar</button>
+          </header>
+          <div class="email-grid" id="email-grid" aria-live="polite"></div>
+        </section>
+
+        <aside class="sidebar sidebar-right" id="sidebar" aria-label="Painel do workflow">
+          <div class="sidebar-content">
+            <div class="sidebar-heading">
+              <h1>Workflow</h1>
+              <p>Admissão</p>
+            </div>
+            <div class="sidebar-divider" aria-hidden="true"></div>
+            <div id="admission-list" aria-label="Admissões"></div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </body>
+</html>

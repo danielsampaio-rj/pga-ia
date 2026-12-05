@@ -1,6 +1,10 @@
 from imaplib import IMAP4
+from pathlib import Path
+import sys
 
 from imap_tools import MailBox
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import enviroment_imap
 
 EMAIL = enviroment_imap.EMAIL_IMAP
@@ -30,10 +34,14 @@ class ImapFunctions:
     def fetch(self) -> None:
         if self.mailbox is None:
             raise RuntimeError("Conecte antes de buscar os e-mails.")
-
         try:
             for msg in self.mailbox.fetch(charset="utf8", headers_only=True, reverse=True, bulk=20):
-                print(msg.date, msg.subject)
+                print({
+                    "uid": msg.uid,
+                    "from": msg.from_,
+                    "subject": msg.subject,
+                    "date": msg.date.isoformat(),
+                })
         except IMAP4.error as error:
             print(f"Falha IMAP ao buscar e-mails: {error}")
         except OSError as error:
